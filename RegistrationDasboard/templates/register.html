@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register | Food Request Help</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Organization Registration</h1>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+
+    <form action="/register" method="POST" enctype="multipart/form-data">
+      <input type="text" name="org_name" placeholder="Organization Name" required>
+      
+      <select name="org_type" required>
+        <option value="">Select Type</option>
+        <option value="NGO">NGO</option>
+        <option value="Old Age Home">Old Age Home</option>
+        <option value="Orphanage">Orphanage</option>
+      </select>
+
+      <input type="text" name="contact_name" placeholder="Contact Person Name" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="text" name="phone" placeholder="Phone Number" required>
+      <input type="text" name="address" placeholder="Address" required>
+
+      <label>Upload Government Certificate (PDF/JPG/PNG):</label>
+      <input type="file" name="certificate" accept=".pdf,.jpg,.png" required>
+
+      <button type="submit">Submit Registration</button>
+    </form>
+
+    <p style="text-align:center; margin-top:20px;">
+      <a href="/dashboard">View Registered Organizations →</a>
+    </p>
+  </div>
+</body>
+</html>

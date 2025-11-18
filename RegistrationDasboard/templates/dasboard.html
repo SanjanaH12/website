@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard | Food Request Help</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>📋 Registered Organizations</h1>
+    <p><a href="/">← Back to Registration</a></p>
+
+    {% if ngos %}
+      <table>
+        <thead>
+          <tr>
+            <th>Organization Name</th>
+            <th>Type</th>
+            <th>Contact</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th>Certificate</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for ngo in ngos %}
+            <tr>
+              <td>{{ ngo['Organization Name'] }}</td>
+              <td>{{ ngo['Type'] }}</td>
+              <td>{{ ngo['Contact Name'] }}</td>
+              <td>{{ ngo['Email'] }}</td>
+              <td>{{ ngo['Phone'] }}</td>
+              <td>{{ ngo['Address'] }}</td>
+              <td><a href="{{ ngo['Certificate'] }}" target="_blank">View</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No organizations have registered yet.</p>
+    {% endif %}
+  </div>
+</body>
+</html>

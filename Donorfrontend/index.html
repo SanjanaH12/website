@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Donate Food</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="form-container">
+    <h2>Donate Your Leftover Food</h2>
+    <form id="donationForm">
+      <input type="number" id="servings" placeholder="Number of Servings" required>
+      <select id="foodType" required>
+        <option value="">Select Food Type</option>
+        <option value="Vegetarian">Vegetarian</option>
+        <option value="Non-Vegetarian">Non-Vegetarian</option>
+      </select>
+      <input type="text" id="pickupTime" placeholder="Pickup Time" required>
+      <button type="submit">Donate Now</button>
+    </form>
+    <p id="responseMsg"></p>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

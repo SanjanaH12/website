@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Donor Dashboard</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 10px; }
+    form input, form button { margin: 5px; padding: 5px; }
+    #map { height: 500px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>🍲 Donor Dashboard</h1>
+
+  <form id="donorForm">
+    <input type="text" id="name" placeholder="Name" required>
+    <input type="text" id="contact" placeholder="Contact Number" required>
+    <input type="text" id="address" placeholder="Address" required>
+    <input type="number" id="servings" placeholder="Number of Servings" required>
+    <button type="submit">Add Marker</button>
+  </form>
+
+  <div id="map"></div>
+
+  <script>
+    const map = L.map("map").setView([12.9716, 77.5946], 12);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: "&copy; OpenStreetMap contributors"
+    }).addTo(map);
+
+    // Load existing donations
+    const donations = {{ donations | tojson }};
+    donations.forEach(d => {
+      L.marker([d.lat, d.lng])
+        .addTo(map)
+        .bindPopup(`
+          <b>${d.name}</b><br>
+          📞 ${d.contact}<br>
+          📍 ${d.address}<br>
+          🍽️ Servings: ${d.servings}<br>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(d.address)}" target="_blank">Get Directions</a>
+        `);
+    });
+
+    // Add new donation
+    document.getElementById("donorForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const donation = {
+        name: document.getElementById("name").value,
+        contact: document.getElementById("contact").value,
+        address: document.getElementById("address").value,
+        servings: document.getElementById("servings").value
+      };
+
+      const res = await fetch("/add_donation", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(donation)
+      });
+
+      const data = await res.json();
+      if (data.error) {
+        alert(data.error);
+      } else {
+        L.marker([data.lat, data.lng])
+          .addTo(map)
+          .bindPopup(`
+            <b>${data.name}</b><br>
+            📞 ${data.contact}<br>
+            📍 ${data.address}<br>
+            🍽️ Servings: ${data.servings}<br>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(data.address)}" target="_blank">Get Directions</a>
+          `)
+          .openPopup();
+
+        map.setView([data.lat, data.lng], 14);
+      }
+    });
+  </script>
+</body>
+</html>

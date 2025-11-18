@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Food Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="donations.html">Donations</a>
+      <a href="requests.html">Requests</a>
+      <a href="history.html">History</a>
+    </nav>
+  </header>
+
+  <section class="dashboard">
+    <div class="card">
+      <h3>Donations</h3>
+      <p id="activeDonations">Active: 0 meals</p>
+      <p id="completedDonations">Completed: 0 meals</p>
+      <a href="donations.html" class="btn">View Details</a>
+    </div>
+
+    <div class="card">
+      <h3>Requests</h3>
+      <p id="activeRequests">Active: 0 requests</p>
+      <p id="pastRequests">Past: 0 requests</p>
+      <a href="requests.html" class="btn">View Details</a>
+    </div>
+
+    <div class="card">
+      <h3>History</h3>
+      <div id="historyPreview"></div>
+      <a href="history.html" class="btn">View Details</a>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
